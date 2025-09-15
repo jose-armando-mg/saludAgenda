@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaludAgenda - Listado de Citas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">SaludAgenda</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+            <!-- In the navbar section -->
+            <li class="nav-item">
+                <a class="nav-link" href="index.html"><i class="bi bi-house-fill"></i> Inicio</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="citas.html"><i class="bi bi-calendar-event-fill"></i> Citas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="contacto.html"><i class="bi bi-chat-fill"></i> Contacto</a>
+            </li>
+            <li class="nav-item">
+                <p></p><p></p>
+                <p></p>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="registro.html"><i class="bi bi-person-fill-add"></i> Registrarse</a>
+            </li>
+
+            </ul>
+        </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container mt-5">
+        <div class="page-title ">
+                <h2 class="text-center mb-4"><i class="bi bi-calendar-heart-fill"></i> Gestión de Citas Médicas</h2>
+                <p>Programa y consulta tus citas médicas de forma sencilla y rápida</p>
+            </div>
+        <div class="cita-container">
+            
+
+            <!-- Tabs -->
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openTab(event, 'generar')">
+                    <i class="bi bi-plus-circle"></i> Generar Cita
+                </button>
+                <button class="tab-btn" onclick="openTab(event, 'consultar')">
+                    <i class="bi bi-search"></i> Consultar Citas
+                </button>
+            </div>
+
+            <!-- Consultar Citas -->
+            <div id="consultar" class="tabcontent">
+                <div class="form-section">
+                    <h4><i class="bi bi-search"></i> Consultar Citas</h4>
+                    
+                    <!-- Filtros -->
+                    <form id="formConsultar" class="mb-4">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="consultaCorreo" class="form-label">
+                                    <i class="bi bi-envelope"></i> Correo electrónico
+                                </label>
+                                <input type="email" class="form-control" id="consultaCorreo" placeholder="correo@ejemplo.com">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="filtroEspecialidad" class="form-label">
+                                    <i class="bi bi-hospital"></i> Especialidad
+                                </label>
+                                <select class="form-control" id="filtroEspecialidad">
+                                    <option value="">Todas las especialidades</option>
+                                    <option value="Laboratorio">Laboratorio</option>
+                                    <option value="Ultrasonido">Ultrasonido</option>
+                                    <option value="RayosX">Rayos X</option>
+                                    <option value="ResonanciaMagnetica">Resonancia Magnética</option>
+                                    <option value="Tomografia">Tomografía</option>
+                                    <option value="Lentes">Lentes</option>
+                                    <option value="Papanicolaou">Papanicolaou</option>
+                                    <option value="Densitometria">Densitometría</option>
+                                    <option value="Nutricion">Nutrición</option>
+                                    <option value="Mastografia">Mastografía</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="filtroEstatus" class="form-label">
+                                    <i class="bi bi-check-circle"></i> Estatus
+                                </label>
+                                <select class="form-control" id="filtroEstatus">
+                                    <option value="">Todos los estatus</option>
+                                    <option value="Activa">Activa</option>
+                                    <option value="Confirmada">Confirmada</option>
+                                    <option value="Cancelada">Cancelada</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="fechaInicio" class="form-label">
+                                    <i class="bi bi-calendar-date"></i> Fecha Desde
+                                </label>
+                                <input type="date" class="form-control" id="fechaInicio">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="fechaFin" class="form-label">
+                                    <i class="bi bi-calendar-date"></i> Fecha Hasta
+                                </label>
+                                <input type="date" class="form-control" id="fechaFin">
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-12 col-md-auto">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-search"></i> Buscar Citas
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-auto">
+                                    <button type="button" class="btn btn-secondary w-100" onclick="exportarCitas()">
+                                        <i class="bi bi-download"></i> Exportar Citas
+                                    </button>
+                                </div>
+                                <div class="col-12 col-md-auto">
+                                    <button type="button" class="btn btn-success w-100" onclick="cargarTodasLasCitas()">
+                                        <i class="bi bi-list"></i> Ver Todas
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Tabla de resultados -->
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover" id="tablaCitas">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Paciente</th>
+                                    <th>Correo</th>
+                                    <th>Especialidad</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Estatus</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultadoCitas">
+                                <tr>
+                                    <td colspan="8" class="text-center py-4">
+                                        <i class="bi bi-search" style="font-size: 3rem; color: #6c757d;"></i>
+                                        <p class="text-muted mt-2">Use los filtros para buscar citas o haga clic en "Ver Todas" para mostrar todas las citas.</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generar Cita -->
+            <div id="generar" class="tabcontent active">
+                <div class="form-section">
+                    <h4><i class="bi bi-plus-circle"></i> Generar Nueva Cita</h4>
+
+                    <!-- Verificación de correo -->
+                    <div id="email-verification" class="mb-4">
+                        <label for="correoVerificacion" class="form-label">
+                            <i class="bi bi-envelope"></i> Ingresa tu correo electrónico
+                        </label>
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="correoVerificacion" 
+                                   placeholder="correo@ejemplo.com" required>
+                            <button type="button" class="btn btn-primary" onclick="verificarUsuario()">
+                                <i class="bi bi-search"></i> Verificar
+                            </button>
+                        </div>
+                        <small class="form-text text-muted">
+                            Necesitas estar registrado para agendar una cita
+                        </small>
+                    </div>
+
+                    <!-- Información del usuario (se muestra cuando está registrado) -->
+                    <div id="user-info" style="display: none;">
+                        <div class="user-info-card">
+                            <h5><i class="bi bi-person-check"></i> Usuario Verificado</h5>
+                            <div id="user-details"></div>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje para usuarios no registrados -->
+                    <div id="registration-alert" class="alert alert-info" style="display: none;">
+                        <h5><i class="bi bi-info-circle"></i> Usuario no encontrado</h5>
+                        <p>No encontramos una cuenta con ese correo electrónico. Para agendar una cita, primero necesitas registrarte.</p>
+                        <a href="registro.html" class="btn-register">
+                            <i class="bi bi-person-plus"></i> Registrarse Ahora
+                        </a>
+                    </div>
+
+                    <!-- Formulario de cita (se muestra solo para usuarios registrados) -->
+                    <div id="cita-form-container" style="display: none;">
+                        <!-- Selector de especialidad con iconos -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="bi bi-hospital"></i> Selecciona la Especialidad
+                            </label>
+                            <div class="specialty-grid">
+                            <div class="specialty-card" data-specialty="Laboratorio">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_Laboratorio.svg">
+                                </div>
+                                <h5 class="specialty-name">Laboratorio</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Ultrasonido">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Ultrasonido.svg">
+                                </div>
+                                <h5 class="specialty-name">Ultrasonido</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="RayosX">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_RayosX.svg">
+                                </div>
+                                <h5 class="specialty-name">Rayos X</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="ResonanciaMagnetica">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/ResonanciaMagnetica.svg">
+                                </div>
+                                <h5 class="specialty-name">Resonancia Magnética</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Tomografia">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_Tomografia.svg">
+                                </div>
+                                <h5 class="specialty-name">Tomografia</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Lentes">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_Lentes.svg">
+                                </div>
+                                <Lentes class="specialty-name">Lentes</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Papanicolaou">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_Papanicolaou.svg">
+                                </div>
+                                <h5 class="specialty-name">Papanicolauo</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Densitometria">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_Densi.svg">
+                                </div>
+                                <h5 class="specialty-name">Densitometría</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Nutricion">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Icon_Nutricion.svg">
+                                </div>
+                                <h5 class="specialty-name">Nutricion</h5>
+                            </div>
+                            <div class="specialty-card" data-specialty="Mastografia">
+                                <div class="specialty-icon">
+                                    <img src="assets/icons/Mastografía.svg">
+                                </div>
+                                <h5 class="specialty-name">Mastografia</h5>
+                            </div>
+                        </div>
+                            <input type="hidden" id="especialidadSelect" required>
+                            <div id="especialidadError" class="text-danger mt-2" style="display: none;">
+                                Por favor, selecciona una especialidad.
+                            </div>
+                        </div>
+
+                        <!-- Formulario de cita -->
+                        <form id="formCita">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="fecha" class="form-label">Fecha de la cita *</label>
+                                    <input type="date" class="form-control" id="fecha" name="fecha" required>
+                                    <div class="invalid-feedback">
+                                        Seleccione una fecha válida
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="hora" class="form-label">Hora preferida *</label>
+                                    <select class="form-select" id="hora" name="hora" required>
+                                        <option value="">Seleccione una hora</option>
+                                        <option value="08:00">08:00 AM</option>
+                                        <option value="09:00">09:00 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="12:00">12:00 PM</option>
+                                        <option value="13:00">01:00 PM</option>
+                                        <option value="14:00">02:00 PM</option>
+                                        <option value="15:00">03:00 PM</option>
+                                        <option value="16:00">04:00 PM</option>
+                                        <option value="17:00">05:00 PM</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Seleccione una hora
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="motivo" class="form-label">
+                                        <i class="bi bi-chat-square-text"></i> Motivo de la consulta
+                                    </label>
+                                    <textarea id="motivo" class="form-control" rows="3" 
+                                             placeholder="Describe brevemente el motivo de tu consulta..." required></textarea>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Guardar Cita
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/citas.js"></script>
+    <script src="js/registro.js"></script>
+    <scrript src="js/autocompletar.js"></script>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">SaludAgenda</h5>
+                    <p class="footer-description">
+                        Tu plataforma confiable para la gestión de citas médicas y servicios de salud.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Enlaces Rápidos</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="citas.html">Agendar Cita</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Contacto</h5>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-geo-alt"></i> Av. Principal #123, CDMX</li>
+                        <li><i class="bi bi-telephone"></i> (55) 5555-5555</li>
+                        <li><i class="bi bi-envelope"></i> contacto@saludagenda.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="mb-0">© 2024 SaludAgenda. Todos los derechos reservados.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <div class="footer-social">
+                            <a href="https://www.facebook.com/share/1BerYLDLwE/?mibextid=wwXIfr" class="social-link"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.instagram.com/baezdiazabi?igsh=MW44d2RhNXJlbWZqMg%3D%3D&utm_source=qr" class="social-link"><i class="bi bi-instagram"></i></a>
+                            <a href="https://x.com/baezdiazabi?s=21" class="social-link"><i class="bi bi-twitter-x"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
